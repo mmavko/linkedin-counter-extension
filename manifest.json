@@ -1,0 +1,32 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "linkedin-icon1.png",
+         "19": "linkedin-icon2.png",
+         "32": "linkedin-icon3.png",
+         "38": "linkedin-icon4.png"
+      }
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "js": [ "content.js" ],
+      "matches": [ "https://www.linkedin.com/*" ]
+   } ],
+   "description": "This extension shines with a fresh notification count every time you have new activity waiting for you on LinkedIn!",
+   "host_permissions": [ "https://www.linkedin.com/*" ],
+   "icons": {
+      "128": "linkedin-icon.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsz00/EDmDdsBgo798IhoTnXzE+be6N9ViMxVNQpvMz3LYYZWC5Aj8PLHQAuyezgNmT4dbV+GjU2MqMXcondzxhnyPLk7h0RenvIobBCD4jO579XTdcFPBHm1X7k3Lrs9+7r0j71JDUdTXm+JuheI+PP5BsdISl1MHrs1pmQEyoKwvGj4Izx1nkWx10469L6Gvru/65Pxy+9c2yTlsEWRI7X3vT2H2I9RMwxLUq8Mt4yhvsmMJlVZ8U/PspHwz9xOtzAjCycBUBuD3ks8bqodVvEHy/hhanTHLSS/w5I1r5YB32YVGtKD+1mb97vBPbYNX+XnQX8do8vzdd2V3IclRwIDAQAB",
+   "manifest_version": 3,
+   "name": "LinkedIn Notifications",
+   "options_ui": {
+      "open_in_tab": false,
+      "page": "options.html"
+   },
+   "permissions": [ "storage", "alarms" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.0.0"
+}
