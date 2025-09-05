@@ -23,14 +23,18 @@ function resetBadge(type) {
 
 // Attach lightweight listeners for when user opens sections
 function setupListeners() {
-  const messageHeader = document.querySelector("header.msg-overlay-bubble-header");
+  const messageHeader = document.querySelector(
+    "header.msg-overlay-bubble-header",
+  );
   if (messageHeader) {
     messageHeader.addEventListener("click", () => resetBadge("MESSAGING"));
   }
 
   const notificationsLink = document.querySelector('[href*="/notifications/"]');
   if (notificationsLink) {
-    notificationsLink.addEventListener("click", () => resetBadge("NOTIFICATIONS"));
+    notificationsLink.addEventListener("click", () =>
+      resetBadge("NOTIFICATIONS"),
+    );
   }
 
   const messagingLink = document.querySelector('[href*="/messaging/"]');

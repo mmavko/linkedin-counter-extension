@@ -14,7 +14,7 @@ chrome.runtime.onInstalled.addListener(() => {
   getBadgeCount(); // initial pull
   // Optional: set default badge colors once
   chrome.action.setBadgeBackgroundColor({ color: [248, 161, 23, 255] }); // orange
-  chrome.action.setBadgeTextColor({ color: [255, 255, 255, 255] });      // white
+  chrome.action.setBadgeTextColor({ color: [255, 255, 255, 255] }); // white
 });
 
 chrome.runtime.onStartup.addListener(() => {
@@ -55,8 +55,8 @@ async function getBadgeCount() {
       headers: {
         "csrf-token": csrfToken,
         "X-RestLi-Protocol-Version": "2.0.0",
-        "Accept": "application/json"
-      }
+        Accept: "application/json",
+      },
     });
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -67,7 +67,11 @@ async function getBadgeCount() {
 
     if (Array.isArray(data?.elements)) {
       for (const el of data.elements) {
-        if (el?.tab && typeof el.count === "number" && counts.hasOwnProperty(el.tab)) {
+        if (
+          el?.tab &&
+          typeof el.count === "number" &&
+          counts.hasOwnProperty(el.tab)
+        ) {
           counts[el.tab] = el.count;
           total += el.count;
         }
@@ -112,19 +116,26 @@ chrome.runtime.onMessage.addListener((req, _sender, _sendResponse) => {
   if (req?.action === "resetBadge") {
     const key = req.badgeType;
     if ([NOTIFICATIONS, MESSAGING, NETWORK].includes(key)) {
-      chrome.storage.local.get([NOTIFICATIONS, MESSAGING, NETWORK], (current) => {
-        const newCounts = {
-          [NOTIFICATIONS]: current[NOTIFICATIONS] ?? 0,
-          [MESSAGING]: current[MESSAGING] ?? 0,
-          [NETWORK]: current[NETWORK] ?? 0
-        };
-        newCounts[key] = 0;
-        chrome.storage.local.set(newCounts, () => {
-          // Recompute total & update badge
-          const total = (newCounts[NOTIFICATIONS] + newCounts[MESSAGING] + newCounts[NETWORK]) | 0;
-          updateBadge(total, newCounts);
-        });
-      });
+      chrome.storage.local.get(
+        [NOTIFICATIONS, MESSAGING, NETWORK],
+        (current) => {
+          const newCounts = {
+            [NOTIFICATIONS]: current[NOTIFICATIONS] ?? 0,
+            [MESSAGING]: current[MESSAGING] ?? 0,
+            [NETWORK]: current[NETWORK] ?? 0,
+          };
+          newCounts[key] = 0;
+          chrome.storage.local.set(newCounts, () => {
+            // Recompute total & update badge
+            const total =
+              (newCounts[NOTIFICATIONS] +
+                newCounts[MESSAGING] +
+                newCounts[NETWORK]) |
+              0;
+            updateBadge(total, newCounts);
+          });
+        },
+      );
     }
   }
 });
