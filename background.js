@@ -31,13 +31,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 chrome.action.onClicked.addListener(() => goToLinkedIn());
 
 function goToLinkedIn() {
-  chrome.tabs.query({ url: "*://www.linkedin.com/*" }, (tabs) => {
-    if (tabs && tabs.length > 0) {
-      chrome.tabs.update(tabs[0].id, { active: true });
-    } else {
-      chrome.tabs.create({ url: `${LI_BASE}notifications/` });
-    }
-  });
+  chrome.tabs.create({ url: `${LI_BASE}mynetwork` });
 }
 
 // --- Core: fetch counts and update badge/tooltip
@@ -134,7 +128,7 @@ chrome.runtime.onMessage.addListener((req, _sender, _sendResponse) => {
               0;
             updateBadge(total, newCounts);
           });
-        },
+        }
       );
     }
   }
